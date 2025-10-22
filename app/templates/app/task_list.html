@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-3">
+    <h2>List Tasks</h2>
+    <a href="{% url 'app:task_create'%}"> + task</a> 
+    <ul class="list-group">
+        {% for tasks in tasks %}
+
+    <li class="list-group-item d-flex justify-content-between aling-items-center">
+        <div>
+            <a href="{% url 'app:task-detail' task.pk%}">{{ task.title}}</a>
+            <span class="badge badge-primary">{{ task.status}}</span>
+            <span class="badge badge-secondary">{{ task.priority}}</span>
+        </div>
+        <form action="{% url 'app:task-complete' task.pk%}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-warning btn-sm"> Помітити як виконане</button>
+        </form>
+    </li>
+    {% empty %}
+    <li class="list-group-item"> no found tasks</li>
+
+    {% endfor %}
+</ul>
+</div>
+{% endblock %}
+
+
